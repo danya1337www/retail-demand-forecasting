@@ -1,0 +1,9 @@
+line-length = 110
+target-version = "py312"
+extend-exclude = ["dataset"]
+
+[lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[lint.isort]
+known-first-party = ["autozakaz"]

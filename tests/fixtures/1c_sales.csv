@@ -1,0 +1,3 @@
+store;sku;date;sold;category_group;stockout_hours
+1;101;2024-01-10;6;2;1
+1;102;2024-01-10;9;2;0

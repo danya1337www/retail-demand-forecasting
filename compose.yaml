@@ -1,0 +1,32 @@
+services:
+  app:
+    build:
+      context: .
+      target: ${AUTOZAKAZ_TARGET:-production}
+    restart: unless-stopped
+    ports:
+      - "${AUTOZAKAZ_BIND:-127.0.0.1}:${AUTOZAKAZ_HOST_PORT:-8001}:${AUTOZAKAZ_PORT:-8000}"
+    environment:
+      DATA_DIR: ${DATA_DIR:-/app/data}
+      ARTIFACTS_DIR: ${ARTIFACTS_DIR:-/app/artifacts}
+      REPORTS_DIR: ${REPORTS_DIR:-/app/reports}
+      AUTOZAKAZ_HOST: ${AUTOZAKAZ_HOST:-0.0.0.0}
+      AUTOZAKAZ_PORT: ${AUTOZAKAZ_PORT:-8000}
+    volumes:
+      - autozakaz-data:${DATA_DIR:-/app/data}
+      - autozakaz-artifacts:${ARTIFACTS_DIR:-/app/artifacts}
+      - autozakaz-reports:${REPORTS_DIR:-/app/reports}
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    pids_limit: 256
+    stop_grace_period: 30s
+
+volumes:
+  autozakaz-data:
+  autozakaz-artifacts:
+  autozakaz-reports:
